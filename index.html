@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Paperwing: a practice mini shop with a working cart and checkout preview." />
+  <title>Paperwing | Mini Shop</title>
+
+  <!-- Optional Google Font. If it does not load, fallback fonts from style.css are used. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== Header with cart link and item count ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="brand">Paperwing</p>
+      <a class="cart-link" href="#cart" id="cart-link" aria-label="Cart, 0 items">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="20" r="1.5"></circle>
+          <circle cx="18" cy="20" r="1.5"></circle>
+          <path d="M2 3h3l2.4 12.2a1 1 0 0 0 1 .8h9.4a1 1 0 0 0 1-.8L20.5 8H6"></path>
+        </svg>
+        <span>Cart</span>
+        <span class="cart-count" id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- ===== Catalogue (JavaScript fills the filters and the product cards) ===== -->
+    <section class="catalogue" aria-labelledby="catalogue-title">
+      <h1 id="catalogue-title">Desk and stationery picks</h1>
+      <p class="demo-note">This is a practice shop. The products are made up and no real payments are taken.</p>
+
+      <div class="filters" id="filters" role="group" aria-label="Filter products by category"></div>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <!-- ===== Cart ===== -->
+    <aside class="cart" id="cart" aria-labelledby="cart-title">
+      <h2 id="cart-title">Your cart</h2>
+
+      <!-- Friendly empty-cart message -->
+      <div class="cart-empty" id="cart-empty">
+        <svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="24" cy="54" r="3"></circle>
+          <circle cx="46" cy="54" r="3"></circle>
+          <path d="M4 8h8l6 30a3 3 0 0 0 3 2.4h25a3 3 0 0 0 3-2.3L54 20H15"></path>
+        </svg>
+        <h3>Your cart is empty</h3>
+        <p>Pick something you like and press Add to cart.</p>
+      </div>
+
+      <!-- Cart table and totals (shown only when the cart has items) -->
+      <div id="cart-content" hidden>
+        <div class="cart-items">
+        <table class="cart-table">
+          <caption class="visually-hidden">Items in your cart</caption>
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">Quantity</th>
+              <th scope="col" class="num">Total</th>
+            </tr>
+          </thead>
+          <tbody id="cart-body"></tbody>
+        </table>
+        </div>
+
+        <p class="nudge" id="cart-nudge"></p>
+
+        <dl class="summary">
+          <div class="summary-row">
+            <dt>Subtotal</dt>
+            <dd id="sum-subtotal"></dd>
+          </div>
+          <div class="summary-row discount-row" id="discount-row" hidden>
+            <dt>Discount (10%)</dt>
+            <dd id="sum-discount"></dd>
+          </div>
+          <div class="summary-row">
+            <dt>Delivery</dt>
+            <dd id="sum-delivery"></dd>
+          </div>
+          <div class="summary-row total-row">
+            <dt>Total</dt>
+            <dd id="sum-total"></dd>
+          </div>
+        </dl>
+
+        <button type="button" class="btn btn-primary" id="checkout-btn">Preview checkout</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>Practice project. Made-up products, no real orders or payments.</p>
+  </footer>
+
+  <!-- ===== Checkout preview (a modal built with the <dialog> element) ===== -->
+  <dialog id="checkout-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-body" id="dialog-body"></div>
+  </dialog>
+
+  <!-- Small message that appears when you add an item -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
